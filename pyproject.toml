@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "daily-routine"
 version = "0.1.0"
-description = "Local Telegram account collector and Codex workflow"
+description = "Local Telegram account collector and AI agent workflow"
 requires-python = ">=3.11"
 dependencies = ["PyYAML>=6,<7", "Telethon>=1.45,<2", "filelock>=3.13,<4"]
 

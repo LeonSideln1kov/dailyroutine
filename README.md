@@ -1,8 +1,8 @@
-# Telegram routine for Codex
+# Telegram routine for AI agents
 
-Use this project when you want Codex to turn Telegram conversations into useful daily reports. Run the commands in Codex code mode, so the agent can collect messages, read local bundles, and save reports in the project. The collector keeps data on your Mac and sends only the chats that you place in `routineconfig.yaml` to the report workflow. This local filtering saves Codex tokens because the agent does not reread unrelated chats or fetch the same messages from Telegram.
+Use this project when you want an AI agent to turn Telegram conversations into useful daily reports. Run the commands from an agent with local shell and file access, so the agent can collect messages, read local bundles, and save reports in the project. The collector keeps data on your Mac and sends only the chats that you place in `routineconfig.yaml` to the report workflow. This local filtering saves tokens because the agent does not reread unrelated chats or fetch the same messages from Telegram.
 
-This project collects Telegram cloud chats that your account can access. It supports private chats, groups, supergroups, channels, and forum topics. Codex reads selected messages and creates reports and reply drafts. The project does not use a Telegram bot, a model API, or a local model.
+This project collects Telegram cloud chats that your account can access. It supports private chats, groups, supergroups, channels, and forum topics. Any AI agent that can run the local commands can create reports and reply drafts. The project does not use a Telegram bot, a model API, or a local model.
 
 # Support me
  - USDT TRC20: TQoyibvcQ8QnfyQBxCJXbkTZzS77PxSBZG
@@ -20,7 +20,7 @@ git clone <repository-url>
 cd daily_routine
 ```
 
-Open the project folder in Codex.
+Open the project folder in your AI coding agent.
 
 ### 2. Add Telegram credentials
 
@@ -91,7 +91,7 @@ Routines:
           - <telegram_chat_id>
 ```
 
-The collector can store messages from all accessible cloud chats. Codex processes only IDs in `routineconfig.yaml`.
+The collector can store messages from all accessible cloud chats. The AI agent processes only IDs in `routineconfig.yaml`.
 
 ### 8. Start the collector
 
@@ -107,7 +107,7 @@ Open a second terminal for the remaining commands. Check the collector with:
 routine status
 ```
 
-### 9. Export messages for Codex
+### 9. Export messages for your AI agent
 
 Export messages from every configured routine:
 
@@ -121,11 +121,11 @@ Export messages from one routine:
 routine pending --routine phd
 ```
 
-The command prints the path to a local JSON bundle. Open that bundle in Codex and create an output JSON under `.data/agent-output/`. Follow [TELEGRAM_ROUTINE.md](TELEGRAM_ROUTINE.md) for the report format.
+The command prints the path to a local JSON bundle. Open the project in your AI agent and ask it to read that bundle and [TELEGRAM_ROUTINE.md](TELEGRAM_ROUTINE.md). The agent must create an output JSON under `.data/agent-output/`.
 
 ### 10. Import the report
 
-After you save the Codex output, run:
+After the agent saves the output JSON, run:
 
 ```sh
 routine import-output \
@@ -163,11 +163,19 @@ routine send <draft-id>
 
 The project never sends a pending or rejected draft. If the collector runs, the send command places the approved draft in its local send queue.
 
+## Use with different AI agents
+
+The repository does not depend on one AI vendor. Use any agent that can open the project, run shell commands, read files, and write files.
+
+For Codex, open the repository in code mode. For Claude Code, run `claude` from the repository directory. For OpenCode, run `opencode` from the repository directory. Then tell the agent to read `TELEGRAM_ROUTINE.md`, run `routine pending --routine <name>`, create the required output JSON, and run `routine import-output`.
+
+The command contract is the same for every agent. The Telegram collector creates local JSON input, and the agent creates local Markdown and JSON output. The agent does not need a Telegram plugin or a separate model API key.
+
 ## Daily operation
 
-Keep `routine collect` running on weekdays. The intended Codex report times are 08:00 and 14:00 in the `Europe/Moscow` timezone. Saturday and Sunday are skipped. Codex Desktop must have scheduled tasks that run the workflow in [TELEGRAM_ROUTINE.md](TELEGRAM_ROUTINE.md).
+Keep `routine collect` running on weekdays. The intended report times are 08:00 and 14:00 in the `Europe/Moscow` timezone. Saturday and Sunday are skipped. Your AI agent must have scheduled tasks that run the workflow in [TELEGRAM_ROUTINE.md](TELEGRAM_ROUTINE.md).
 
-At each report time, Codex runs `routine pending`, reads the bundle, writes the report and drafts, and runs `routine import-output`. A report highlights decisions, commitments, deadlines, risks, blockers, requests, and action items. It links each item to its source message.
+At each report time, the agent runs `routine pending`, reads the bundle, writes the report and drafts, and runs `routine import-output`. A report highlights decisions, commitments, deadlines, risks, blockers, requests, and action items. It links each item to its source message.
 
 ## Data and limits
 

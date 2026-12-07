@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+daily_routine/__init__.py
+daily_routine/cli.py
+daily_routine/telegram_client.py
+daily_routine.egg-info/PKG-INFO
+daily_routine.egg-info/SOURCES.txt
+daily_routine.egg-info/dependency_links.txt
+daily_routine.egg-info/entry_points.txt
+daily_routine.egg-info/requires.txt
+daily_routine.egg-info/top_level.txt

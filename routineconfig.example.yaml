@@ -1,0 +1,8 @@
+Routines:
+  - <routine_name>:
+      - chats:
+          - <telegram_chat_id>
+          - <telegram_chat_id>
+
+# Replace the example chat ID with a chat ID from `routine chats`.
+# Add more chat IDs to process more chats in this routine.

@@ -1,0 +1,3 @@
+PyYAML<7,>=6
+Telethon<2,>=1.45
+filelock<4,>=3.13

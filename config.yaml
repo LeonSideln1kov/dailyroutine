@@ -1,0 +1,8 @@
+timezone: Europe/Moscow
+data_dir: .data
+donation_url: "" # Optional. Leave blank to omit donation information.
+telegram:
+  # Credentials are read from TELEGRAM_API_ID and TELEGRAM_API_HASH in .env or shell.
+  history_days: 7
+report:
+  categories: [summary, decisions, action_items, open_questions]

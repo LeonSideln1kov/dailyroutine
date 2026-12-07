@@ -1,0 +1,9 @@
+.env
+routineconfig.yaml
+.data/
+*.session
+*.session-journal
+secrets.env
+__pycache__/
+.venv/
+

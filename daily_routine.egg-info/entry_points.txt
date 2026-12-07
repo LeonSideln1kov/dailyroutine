@@ -1,0 +1,2 @@
+[console_scripts]
+routine = daily_routine.cli:main
